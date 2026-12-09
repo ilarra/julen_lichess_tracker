@@ -119,6 +119,9 @@ def clone(source: str, token: str, name: str | None = None, suffix: str = "", vi
         raise LichessError("The study has no chapters (or isn't visible to this account).")
     original_name = chapters[0]["study_name"] or sid
     suffix = suffix if suffix else f" - {me}"
+    if not name and not force and original_name.strip().casefold().endswith(suffix.strip().casefold()):
+        raise LichessError(f'"{original_name}" already looks like a copy made for {me}, not a teacher\'s '
+                           "original. Send the teacher's link instead (use --force to copy it anyway).")
     target = (name or f"{original_name}{suffix}")[:100]
     log(f"Original: {original_name} ({len(chapters)} chapters) → {me}'s new study: {target}")
 
